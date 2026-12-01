@@ -3,16 +3,36 @@
   "version": "0.1.0",
   "description": "Technical SEO linter for any website. Crawls pages, reports issues with evidence and fixes, and fails CI below a score.",
   "type": "module",
-  "bin": { "seo-lint": "dist/cli.js" },
-  "files": ["dist", "README.md", "LICENSE"],
-  "engines": { "node": ">=20" },
+  "bin": {
+    "seo-lint": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "rm -rf dist && tsc -p tsconfig.json && chmod +x dist/cli.js",
     "test": "vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "prepublishOnly": "npm test && npm run build"
+    "prepublishOnly": "npm test && npm run build",
+    "prepare": "npm run build"
   },
-  "keywords": ["seo", "seo-audit", "lint", "crawler", "ci", "lighthouse", "sitemap", "hreflang", "structured-data", "cli"],
+  "keywords": [
+    "seo",
+    "seo-audit",
+    "lint",
+    "crawler",
+    "ci",
+    "lighthouse",
+    "sitemap",
+    "hreflang",
+    "structured-data",
+    "cli"
+  ],
   "license": "MIT",
   "dependencies": {
     "node-html-parser": "^6.1.13",

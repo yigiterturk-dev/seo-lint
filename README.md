@@ -3,7 +3,7 @@
 A technical SEO linter for any website. Point it at a URL: it crawls the site, runs ~40 checks, and prints each problem with the evidence it found and how to fix it. Add `--fail-under` and it becomes a CI gate.
 
 ```sh
-npx seo-lint https://your-site.com
+npx github:yigiterturk-dev/seo-lint https://your-site.com
 ```
 
 ```
@@ -58,7 +58,7 @@ Exit codes: `0` passed, `1` failed a `--fail-*` threshold, `2` usage error or th
 Run it against a preview deployment and block the merge if SEO regresses:
 
 ```yaml
-- run: npx seo-lint ${{ steps.deploy.outputs.url }} --fail-on high --no-external
+- run: npx github:yigiterturk-dev/seo-lint ${{ steps.deploy.outputs.url }} --fail-on high --no-external
 ```
 
 ## Safety
