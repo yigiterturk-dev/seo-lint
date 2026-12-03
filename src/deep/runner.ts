@@ -113,7 +113,7 @@ async function runDeepAuditInLang(url: string, opts: DeepOptions): Promise<DeepR
   const primary = await fetchTimed(url);
   if (!primary) throw new Error(L(`Site çekilemedi (zaman aşımı, ağ ya da özel adres): ${url}`, `Could not fetch site (timeout, network, or private address): ${url}`));
 
-  const root: HTMLElement = parse(primary.body, { lowerCaseTagName: true, comment: false });
+  const root: HTMLElement = parse(primary.body, { comment: false });
   const origin = (() => {
     try {
       return new URL(primary.finalUrl).origin;

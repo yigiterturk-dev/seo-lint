@@ -83,6 +83,11 @@ describe("structured-data", () => {
   it("hiç JSON-LD yoksa medium verir", () => {
     expect(ids(structuredDataRule.run(makeLiveCtx(fixtures.BAD_PAGE)) as any[])).toContain("live/structured-data/none");
   });
+  it("'İ' harfinden sonraki geçerli JSON-LD'yi bozuk saymaz", () => {
+    // lowerCaseTagName "İ"yi 2 karaktere çevirip konumları kaydırıyordu, script metnine "</s" taşıyordu (emlakakli yanlış alarmı)
+    const ctx = makeLiveCtx(`<html><head><title>İstanbul İzmir</title></head><body><script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization"}]</script><!--$!--><template data-dgst=""></template><!--/$--></body></html>`);
+    expect(ids(structuredDataRule.run(ctx) as any[])).not.toContain("live/structured-data/invalid-json");
+  });
   it("bozuk JSON-LD'yi high yakalar", () => {
     const ctx = makeLiveCtx(`<html><head><script type="application/ld+json">{bozuk json,,}</script></head><body></body></html>`);
     const f = structuredDataRule.run(ctx) as any[];

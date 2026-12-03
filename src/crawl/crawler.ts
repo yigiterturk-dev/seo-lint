@@ -169,7 +169,7 @@ function buildPage(
   fetched: { finalUrl: string; status: number; chain: RedirectHop[]; body: string; headers: Record<string, string> },
   origin: string,
 ): CrawledPage {
-  const root = parse(fetched.body, { lowerCaseTagName: true, comment: false });
+  const root = parse(fetched.body, { comment: false });
   const data = extractPageData(root, fetched.body, origin, fetched.finalUrl || requestedUrl);
   return {
     url: requestedUrl,
@@ -233,7 +233,7 @@ export async function crawlSite(
   const visited = new Set<string>();
 
   // Ana sayfayı zaten çekilmiş yanıttan kur (redirect zinciri bilinmiyor → []).
-  const homeRoot = parse(primary.body, { lowerCaseTagName: true, comment: false });
+  const homeRoot = parse(primary.body, { comment: false });
   const homeData = extractPageData(homeRoot, primary.body, origin, startUrl);
   const home: CrawledPage = {
     url: startUrl,

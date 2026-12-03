@@ -7,7 +7,7 @@ export function makeLiveCtx(
   html: string,
   overrides: Partial<LiveContext> = {},
 ): LiveContext {
-  const root: HTMLElement = parse(html, { lowerCaseTagName: true, comment: false });
+  const root: HTMLElement = parse(html, { comment: false });
   return {
     projectName: "test",
     url: "https://example.com",
@@ -73,7 +73,7 @@ export const fixtures = { GOOD_PAGE, BAD_PAGE };
 
 /** Tek bir sahte taranmış sayfa kurar (html + url). */
 export function makePage(url: string, html: string, overrides: Partial<CrawledPage> = {}): CrawledPage {
-  const root: HTMLElement = parse(html, { lowerCaseTagName: true, comment: false });
+  const root: HTMLElement = parse(html, { comment: false });
   const origin = new URL(url).origin;
   const data = extractPageData(root, html, origin, url);
   return {
