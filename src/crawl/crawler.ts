@@ -301,7 +301,8 @@ export async function crawlSite(
 
   const probe = async (url: string): Promise<number | null> => {
     let res = await fetchRaw(url, "HEAD", "follow", 8000);
-    if (!res || res.status === 405 || res.status === 501) res = await fetchRaw(url, "GET", "follow", 8000);
+    // HEAD desteği bozuk sunucular 404/405 dönebilir; hata kodunu GET ile teyit et.
+    if (!res || res.status >= 400) res = await fetchRaw(url, "GET", "follow", 8000);
     return res ? res.status : null;
   };
   const resolveChain = async (url: string) => {
