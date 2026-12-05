@@ -2,6 +2,14 @@ import type { LiveRule } from "../core/rule.js";
 import type { Finding } from "../core/finding.js";
 import { L } from "../core/i18n.js";
 
+
+/** Görsel yerini önceden ayırıyor mu: width+height özniteliği, aspect-ratio ya da satır içi sabit width+height (React style). */
+export function reservesSpace(img: { getAttribute(n: string): string | undefined | null }): boolean {
+  if (img.getAttribute("width") && img.getAttribute("height")) return true;
+  const style = (img.getAttribute("style") || "").toLowerCase();
+  return style.includes("aspect-ratio") || (/(^|;)\s*width\s*:\s*\d/.test(style) && /(^|;)\s*height\s*:\s*\d/.test(style));
+}
+
 /**
  * Canlı HTML'de görsel alt kapsamı + width/height eksikliği (CLS riski).
  */
@@ -20,15 +28,13 @@ export const imagesRule: LiveRule = {
     const noAltSamples: string[] = [];
     for (const img of imgs) {
       const alt = img.getAttribute("alt");
-      const w = img.getAttribute("width");
-      const h = img.getAttribute("height");
       const src = img.getAttribute("src") || img.getAttribute("data-src") || "";
       if (alt === undefined || alt === null) {
         noAlt++;
         if (noAltSamples.length < 6) noAltSamples.push(src.slice(0, 80));
       }
       // srcset/next-image genelde style ile boyutlandırır; yine de klasik CLS sinyali:
-      if ((!w || !h) && !img.getAttribute("style")?.includes("aspect-ratio")) {
+      if (!reservesSpace(img)) {
         noDim++;
       }
     }

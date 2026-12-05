@@ -167,3 +167,18 @@ describe("crawl", () => {
     expect(f.find((x) => x.id === "live/crawl/no-https")?.severity).toBe("critical");
   });
 });
+
+import { reservesSpace } from "../src/live/images.js";
+describe("reservesSpace", () => {
+  const img = (a: Record<string, string>) => ({ getAttribute: (n: string) => a[n] });
+  it("öznitelik, aspect-ratio ya da satır içi sabit boyut yer ayırır", () => {
+    expect(reservesSpace(img({ width: "24", height: "24" }))).toBe(true);
+    expect(reservesSpace(img({ style: "aspect-ratio:4/3" }))).toBe(true);
+    expect(reservesSpace(img({ style: "width:24px;height:24px" }))).toBe(true);
+  });
+  it("yalnız genişlik ya da hiçbir şey yer ayırmaz", () => {
+    expect(reservesSpace(img({ width: "24" }))).toBe(false);
+    expect(reservesSpace(img({ style: "width:100%" }))).toBe(false);
+    expect(reservesSpace(img({}))).toBe(false);
+  });
+});

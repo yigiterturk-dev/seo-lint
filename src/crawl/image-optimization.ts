@@ -1,6 +1,7 @@
 import type { Finding } from "../core/finding.js";
 import type { CrawlRule } from "./types.js";
 import { L } from "../core/i18n.js";
+import { reservesSpace } from "../live/images.js";
 
 const MODERN_FMT = /\.(webp|avif)(\?|#|$)/i;
 const RASTER_FMT = /\.(jpe?g|png|gif|bmp|tiff?)(\?|#|$)/i;
@@ -31,9 +32,6 @@ export const imageOptimizationRule: CrawlRule = {
         total++;
         const src = img.getAttribute("src") || img.getAttribute("data-src") || "";
         const srcset = img.getAttribute("srcset") || "";
-        const w = img.getAttribute("width");
-        const h = img.getAttribute("height");
-        const style = img.getAttribute("style") || "";
         const loading = img.getAttribute("loading");
 
         const modern = MODERN_FMT.test(src) || MODERN_FMT.test(srcset);
@@ -41,7 +39,7 @@ export const imageOptimizationRule: CrawlRule = {
           legacyFormat++;
           if (legacySamples.length < 8) legacySamples.push(`${p.url} → ${src.slice(0, 80)}`);
         }
-        if ((!w || !h) && !style.includes("aspect-ratio")) noDim++;
+        if (!reservesSpace(img)) noDim++;
         // İlk görsel LCP olabilir; lazy olmaması normal. Sonrakiler lazy olmalı.
         if (idx > 0 && loading !== "lazy") noLazy++;
       });
