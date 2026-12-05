@@ -1,6 +1,7 @@
 import type { Finding } from "../core/finding.js";
 import type { CrawlRule } from "./types.js";
 import { L } from "../core/i18n.js";
+import { isIndexable } from "./indexable.js";
 
 const THIN_WORDS = 200;
 
@@ -12,7 +13,7 @@ export const thinContentRule: CrawlRule = {
   category: "On-Page",
   run(ctx): Finding[] {
     const findings: Finding[] = [];
-    const thin = ctx.pages.filter((p) => p.ok && p.wordCount < THIN_WORDS);
+    const thin = ctx.pages.filter((p) => isIndexable(p) && p.wordCount < THIN_WORDS);
     if (thin.length === 0) return findings;
 
     const evidence = thin

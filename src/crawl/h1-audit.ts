@@ -1,6 +1,7 @@
 import type { Finding } from "../core/finding.js";
 import type { CrawlRule } from "./types.js";
 import { L } from "../core/i18n.js";
+import { isIndexable } from "./indexable.js";
 
 /** Taranan tüm sayfalarda eksik ya da yinelenen (birden fazla) H1. */
 export const h1AuditRule: CrawlRule = {
@@ -10,8 +11,8 @@ export const h1AuditRule: CrawlRule = {
   category: "On-Page",
   run(ctx): Finding[] {
     const findings: Finding[] = [];
-    const missing = ctx.pages.filter((p) => p.ok && p.h1s.length === 0);
-    const multiple = ctx.pages.filter((p) => p.ok && p.h1s.length > 1);
+    const missing = ctx.pages.filter((p) => isIndexable(p) && p.h1s.length === 0);
+    const multiple = ctx.pages.filter((p) => isIndexable(p) && p.h1s.length > 1);
 
     if (missing.length > 0) {
       findings.push({

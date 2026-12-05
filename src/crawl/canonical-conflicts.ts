@@ -23,6 +23,7 @@ export const canonicalConflictsRule: CrawlRule = {
       // Kendine işaret ediyorsa sorun yok (finalUrl ya da url ile eşleşme)
       const selfUrls = new Set([p.url, normalize(p.finalUrl)]);
       if (selfUrls.has(p.canonical)) continue;
+      if (p.canonical === p.url.split("?")[0]) continue; // ?utm/?from → temiz adres: doğru uygulama
 
       try {
         const cOrigin = new URL(p.canonical).origin;

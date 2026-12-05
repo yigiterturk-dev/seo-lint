@@ -1,6 +1,7 @@
 import type { Finding } from "../core/finding.js";
 import type { CrawlRule } from "./types.js";
 import { L } from "../core/i18n.js";
+import { isIndexable } from "./indexable.js";
 
 /** Taranan sayfalar arasında yinelenen <title>. */
 export const duplicateTitleRule: CrawlRule = {
@@ -11,7 +12,7 @@ export const duplicateTitleRule: CrawlRule = {
   run(ctx): Finding[] {
     const findings: Finding[] = [];
     const groups = new Map<string, string[]>();
-    for (const p of ctx.pages) {
+    for (const p of ctx.pages.filter(isIndexable)) {
       const t = p.title.trim().toLowerCase();
       if (!t) continue;
       if (!groups.has(t)) groups.set(t, []);

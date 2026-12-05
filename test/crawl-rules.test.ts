@@ -37,6 +37,14 @@ describe("crawl/duplicate-title", () => {
     const data = makeCrawlData([page("https://x.com/a", { title: "Bir" }), page("https://x.com/b", { title: "İki" })]);
     expect(duplicateTitleRule.run(data)).toEqual([]);
   });
+  it("noindex ya da başka adrese canonical veren sayfayı saymaz", () => {
+    const data = makeCrawlData([
+      page("https://x.com/a", { title: "Aynı" }),
+      page("https://x.com/giris", { title: "Aynı", extra: '<meta name="robots" content="noindex">' }),
+      page("https://x.com/?from=s", { title: "Aynı", extra: '<link rel="canonical" href="https://x.com/a">' }),
+    ]);
+    expect(duplicateTitleRule.run(data)).toEqual([]);
+  });
 });
 
 describe("crawl/duplicate-description", () => {
@@ -180,6 +188,13 @@ describe("crawl/hreflang-matrix", () => {
     const f = ids(hreflangMatrixRule.run(makeCrawlData([a, b])) as any[]);
     expect(f).toContain("crawl/hreflang-matrix/invalid-code");
     expect(f).toContain("crawl/hreflang-matrix/non-reciprocal");
+  });
+  it("yazı alt etiketli kodları (zh-Hans, zh-Hant-TW) geçerli sayar", () => {
+    const a = makePage(
+      "https://x.com/zh",
+      `<html><head><link rel="alternate" hreflang="zh-Hans" href="https://x.com/zh"><link rel="alternate" hreflang="zh-Hant-TW" href="https://x.com/zh"></head><body>x</body></html>`,
+    );
+    expect(ids(hreflangMatrixRule.run(makeCrawlData([a])) as any[])).not.toContain("crawl/hreflang-matrix/invalid-code");
   });
   it("hreflang yoksa sessiz", () => {
     expect(hreflangMatrixRule.run(makeCrawlData([page("https://x.com/a")]))).toEqual([]);

@@ -18,7 +18,7 @@ export const hreflangRule: LiveRule = {
 
     const langs = links.map((l) => (l.getAttribute("hreflang") || "").trim());
     const hasXDefault = langs.some((l) => l.toLowerCase() === "x-default");
-    const langRe = /^([a-z]{2})(-[A-Za-z]{2})?$/;
+    const langRe = /^[a-z]{2,3}(-[a-z]{4})?(-[a-z]{2})?$/i; // dil[-Yazı][-BÖLGE]
     const invalid = langs.filter((l) => l.toLowerCase() !== "x-default" && !langRe.test(l));
 
     if (!hasXDefault) {

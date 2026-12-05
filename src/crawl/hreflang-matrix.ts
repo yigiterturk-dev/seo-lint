@@ -2,6 +2,7 @@ import type { Finding } from "../core/finding.js";
 import type { CrawlRule } from "./types.js";
 import { normalizeUrl } from "./crawler.js";
 import { L } from "../core/i18n.js";
+import { isIndexable } from "./indexable.js";
 
 interface HreflangEntry {
   lang: string;
@@ -18,7 +19,7 @@ function readHreflang(page: { root: { querySelectorAll: (s: string) => any[] }; 
     .filter((e: HreflangEntry) => e.lang && e.href);
 }
 
-const LANG_RE = /^([a-z]{2,3})(-[A-Za-z]{2})?$/;
+const LANG_RE = /^[a-z]{2,3}(-[a-z]{4})?(-[a-z]{2})?$/i; // dil[-Yazı][-BÖLGE]: zh-Hans-DE geçerli (Google ISO 15924 kabul eder)
 
 /**
  * hreflang matris tutarlılığı (crawl geneli):
@@ -35,7 +36,7 @@ export const hreflangMatrixRule: CrawlRule = {
 
     // url → hreflang setleri
     const byUrl = new Map<string, HreflangEntry[]>();
-    for (const p of ctx.pages) {
+    for (const p of ctx.pages.filter(isIndexable)) {
       const entries = readHreflang(p as any);
       if (entries.length > 0) byUrl.set(p.url, entries);
     }

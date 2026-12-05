@@ -251,7 +251,7 @@ export async function crawlSite(
   visited.add(startUrl);
 
   let truncated = false;
-  const queue: string[] = opts.crawlEnabled ? [...home.internalLinks] : [];
+  const queue: string[] = opts.crawlEnabled ? home.internalLinks.filter((u) => !visited.has(u)) : [];
   for (const u of queue) visited.add(u);
 
   if (opts.crawlEnabled) {
