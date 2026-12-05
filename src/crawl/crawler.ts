@@ -31,6 +31,14 @@ function sleep(ms: number): Promise<void> {
 }
 
 /** Hash'i at, kök dışında sondaki slash'ı normalize et. */
+function originOf(u: string): string {
+  try {
+    return new URL(u).origin;
+  } catch {
+    return "";
+  }
+}
+
 export function normalizeUrl(raw: string, base?: string): string | null {
   try {
     const u = new URL(raw, base);
@@ -270,6 +278,7 @@ export async function crawlSite(
           break;
         }
         if (!fetched) continue;
+        if (originOf(fetched.finalUrl) !== origin) continue; // dışarı yönlenen (/go/... 302) adres: başka sitenin sayfası, bizim değil
         const ct = (fetched.headers["content-type"] || "").toLowerCase();
         if (ct && !ct.includes("html") && !ct.includes("xml") && fetched.body.length > 0 && !/<html/i.test(fetched.body))
           continue;

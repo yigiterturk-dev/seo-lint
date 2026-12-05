@@ -27,6 +27,7 @@ function inputHasLabel(input: any, page: CrawledPage): boolean {
   if (["hidden", "submit", "button", "reset", "image"].includes(type)) return true;
   if (input.getAttribute("aria-label") || input.getAttribute("aria-labelledby") || input.getAttribute("title"))
     return true;
+  if (input.closest?.("label")) return true; // <label>Ad <input></label>: örtük etiket, geçerli
   const id = input.getAttribute("id");
   if (id) {
     const esc = id.replace(/["\\]/g, "\\$&");
