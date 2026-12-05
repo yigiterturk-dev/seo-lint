@@ -85,6 +85,7 @@ export const a11yRule: LiveRule = {
       // Erişilebilir ad var mı?
       if (hasAriaName(c)) continue;
       if (c.closest("label")) continue; // sarmalayan <label>
+      if (c.hasAttribute("hidden") || c.closest('[aria-hidden="true"]')) continue; // erişilebilirlik ağacında yok (honeypot)
       const id = c.getAttribute("id");
       if (id && ctx.root.querySelector(`label[for="${id}"]`)) continue; // açık <label for>
       unlabeled.push(snip(c));

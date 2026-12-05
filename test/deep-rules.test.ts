@@ -171,7 +171,7 @@ import { collectCoverage } from "../src/deep/aggregate.js";
 import { makePage, makeCrawlData } from "./helpers.js";
 describe("deep/aggregate form label", () => {
   it("<label> içine sarılı alanı etiketli sayar, çıplak alanı saymaz", () => {
-    const p = makePage("https://x.com/", `<html><body><label>Ad <input name="ad"></label><input name="ciplak"></body></html>`);
+    const p = makePage("https://x.com/", `<html><body><label>Ad <input name="ad"></label><input name="ciplak"><div aria-hidden="true"><input name="website"></div><input name="hp" aria-hidden="true"></body></html>`);
     expect(collectCoverage(makeCrawlData([p])).formFieldsNoLabel).toBe(1);
   });
 });
